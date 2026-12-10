@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kit Clínica Organizada, Andreza Barros | Método DAC</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="https://www.andrezabarros.com.br/marca/icone-192.png">
+  <link rel="apple-touch-icon" href="https://www.andrezabarros.com.br/marca/icone-180.png">
+  <meta property="og:image" content="https://www.andrezabarros.com.br/marca/compartilhar-clinica.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Os 7 documentos que toda clínica de psicologia precisa, editáveis e prontos para adaptar: contrato, termo de consentimento, política de faltas, recibo, declaração, atestado e scripts de WhatsApp. Por R$19.">
+  <meta property="og:title" content="Kit Clínica Organizada, Andreza Barros">
+  <meta property="og:description" content="Menos papelada, mais segurança e menos prejuízo com faltas.">
+  <meta property="og:type" content="website">
+
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KX4MKC2H');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+  :root{
+    --creme:#EBE2D2; --creme-2:#DFD3BE; --bege-escuro:#D3C1A1; --carvao:#211D19;
+    --tinta:#1C1A17; --suave:#6B6154; --linha:#C4B69E; --acento:#A8865A;
+    --font-sans:'Inter Tight',system-ui,sans-serif; --font-mono:'Inter Tight',system-ui,sans-serif;
+    --max:1080px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--font-sans);font-size:16px;line-height:1.6;color:var(--tinta);background:var(--creme);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+  section{padding:96px 0}
+
+  .faixa{position:sticky;top:0;z-index:999;background:var(--acento);color:var(--creme);font-family:var(--font-mono);font-weight:500;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;padding:10px 16px}
+/* faixa de topo como chamada: clica e desce até a oferta */
+a.faixa{display:block;text-decoration:none;color:var(--tinta);font-size:.78rem;letter-spacing:.1em;line-height:1.5;padding:11px 16px;transition:background .2s}
+a.faixa strong{font-weight:700}
+a.faixa span{font-weight:500;opacity:.92}
+a.faixa i{font-style:normal;display:inline-block;transition:transform .2s}
+a.faixa:hover{background:var(--carvao);color:var(--creme)}
+a.faixa:hover i{transform:translateX(4px)}
+@media (max-width:640px){a.faixa{font-size:.66rem;letter-spacing:.04em;padding:9px 12px}a.faixa span{display:block}}
+#oferta{scroll-margin-top:56px}
+
+  .label{font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);margin-bottom:28px}
+  h1{font-size:clamp(2.1rem,5vw,3.9rem);line-height:1.05;letter-spacing:-.03em;font-weight:500;text-transform:lowercase;max-width:20ch}
+  h2{font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1.1;letter-spacing:-.025em;font-weight:500;text-transform:lowercase;max-width:24ch}
+  h3{font-size:1.2rem;font-weight:500;letter-spacing:-.01em}
+  p{max-width:60ch}
+  .muted{color:var(--suave)}
+  .lead{font-size:1.15rem;line-height:1.5}
+
+  .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start}
+  .grid-2 .label{margin-bottom:0}
+
+  .lista{list-style:none;margin-top:48px}
+  .lista li{display:grid;grid-template-columns:72px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--linha)}
+  .lista li:last-child{border-bottom:1px solid var(--linha)}
+  .lista .num{font-family:var(--font-mono);font-size:.72rem;color:var(--suave);padding-top:6px}
+  .lista-dac .num{font-size:2.4rem;font-weight:500;line-height:1;letter-spacing:-.02em;padding-top:0}
+  .lista h3{margin-bottom:6px}
+  .lista p{color:var(--suave);font-size:.96rem;max-width:58ch}
+
+  .bege{background:var(--bege-escuro)}
+  .bege .lista li,.bege details,.bege .depo{border-color:rgba(28,26,23,.22)}
+  .bege .label{color:#5B5245}
+  .bege .muted,.bege .lista p,.bege details p,.bege .depo-resultado,.bege .depo-autor span{color:#5B5245}
+  .bege .oferta-linhas li{border-color:rgba(28,26,23,.18)}
+  .bege .oferta-linhas .k{color:var(--suave)}
+
+  .escuro{background:var(--carvao);color:var(--creme)}
+  .escuro .label{color:rgba(243,238,228,.55)}
+  .escuro .muted,.escuro .lista p{color:rgba(243,238,228,.68)}
+  .escuro .lista li{border-color:rgba(243,238,228,.18)}
+  .escuro .lista .num{color:rgba(243,238,228,.55)}
+
+  .selo{display:inline-flex;align-items:center;gap:14px;background:var(--tinta);color:var(--creme);font-size:1rem;font-weight:500;letter-spacing:-.01em;padding:20px 32px;transition:background .2s,gap .2s}
+  .selo::after{content:"→";font-size:1.05rem}
+  .selo:hover{background:var(--acento);gap:20px}
+  .escuro .selo{background:var(--creme);color:var(--tinta)}
+  .escuro .selo:hover{background:var(--acento);color:var(--creme)}
+  .cta-wrap{display:flex;align-items:center;gap:28px;margin-top:40px;flex-wrap:wrap}
+  .cta-note{font-size:.85rem;color:var(--suave);max-width:28ch;line-height:1.5}
+  .escuro .cta-note{color:rgba(243,238,228,.6)}
+
+  .btn{display:inline-block;background:var(--tinta);color:var(--creme);font-size:.95rem;font-weight:500;padding:16px 24px;text-align:center;transition:background .2s}
+  .btn:hover{background:var(--acento)}
+
+  .depo{padding:40px 0;border-top:1px solid var(--linha)}
+  .depo:last-of-type{border-bottom:1px solid var(--linha)}
+  .depo blockquote{font-size:1.35rem;line-height:1.35;letter-spacing:-.015em;font-weight:500;max-width:34ch;margin-bottom:28px}
+  .depo-autor{display:flex;align-items:center;gap:16px}
+  .foto{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 15%;flex-shrink:0}
+  .depo-autor b{display:block;font-weight:500}
+  .depo-autor span{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+  .depo-resultado{margin-top:20px;font-size:.95rem;color:var(--suave);max-width:56ch}
+  .depo-resultado b{color:var(--tinta);font-weight:500}
+
+  .foto-placeholder{width:240px;height:240px;border-radius:50%;background:var(--creme-2);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:1.4rem;color:var(--suave)}
+
+  .preco{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:500;margin:32px 0 6px}
+  .preco .parcelas{font-size:.42em;font-weight:400;color:var(--suave);margin-right:.3em;letter-spacing:0}
+    .escuro .preco .parcelas{color:rgba(243,238,228,.65)}
+  .preco small{display:block;font-size:.45em;font-weight:400;color:var(--suave);letter-spacing:-.01em;margin-top:8px}
+  .preco-avista{font-size:1rem;color:var(--suave)}
+  .escuro .preco-avista,.escuro .preco small{color:rgba(243,238,228,.65)}
+  .oferta-linhas{list-style:none;margin:40px 0;max-width:520px}
+  .oferta-linhas li{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-top:1px solid rgba(243,238,228,.18);font-size:.95rem}
+  .oferta-linhas li:last-child{border-bottom:1px solid rgba(243,238,228,.18)}
+  .oferta-linhas .k{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,238,228,.55);padding-top:3px}
+
+  details{border-top:1px solid var(--linha)}
+  details:last-of-type{border-bottom:1px solid var(--linha)}
+  summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:72px 1fr auto;gap:24px;padding:24px 0;font-size:1.1rem;font-weight:500;align-items:baseline}
+  summary::-webkit-details-marker{display:none}
+  summary .num{font-family:var(--font-mono);font-size:.72rem;color:var(--suave)}
+  summary .mais{font-family:var(--font-mono);font-size:1rem;transition:transform .2s;display:inline-block}
+  details[open] summary .mais{transform:rotate(45deg)}
+  details p{padding:0 0 24px 96px;color:var(--suave);font-size:.95rem;max-width:64ch}
+
+  footer{padding:48px 0 120px;border-top:1px solid var(--linha)}
+  footer p{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
+  footer a{text-decoration:underline;text-underline-offset:3px}
+
+  .sticky{display:none;position:fixed;bottom:0;left:0;right:0;padding:12px 16px;background:rgba(235,226,210,.96);backdrop-filter:blur(10px);border-top:1px solid var(--linha);z-index:998}
+  .sticky .btn{display:block;width:100%}
+
+  @media(max-width:760px){
+    section{padding:64px 0}
+    .grid-2{grid-template-columns:1fr;gap:24px}
+    .lista li{grid-template-columns:44px 1fr;gap:14px}
+    summary{grid-template-columns:44px 1fr auto;gap:14px}
+    details p{padding-left:58px}
+    .selo{width:100%;justify-content:space-between}
+  }
+
+    .conta{margin-top:40px;padding:32px 0;border-top:1px solid rgba(243,238,228,.18);border-bottom:1px solid rgba(243,238,228,.18)}
+    .conta-num{font-size:clamp(2.4rem,6vw,4rem);line-height:1;letter-spacing:-.035em;font-weight:500;margin-bottom:10px}
+    .preco-antigo{font-size:1rem;color:rgba(243,238,228,.55);text-decoration:line-through;margin-top:28px}
+  </style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX4MKC2H" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<a class="faixa" href="#oferta"><strong>Cada falta sem regra é dinheiro perdido.</strong> <span>7 documentos prontos para a sua clínica por R$19 <i aria-hidden="true">→</i></span></a>
+
+<!-- HERO -->
+<section>
+  <div class="container">
+    <p class="label">Kit Clínica Organizada · Método DAC</p>
+    <h1>a parte formal da sua clínica, pronta para usar.</h1>
+    <div class="grid-2" style="margin-top:56px">
+      <p class="label">Para quem</p>
+      <div>
+        <p class="lead">Para psicólogos(as) que atendem em consultório, online ou nos dois e querem uma clínica organizada, com regras claras desde a primeira sessão. Menos tempo com papelada, mais segurança com os pacientes e menos prejuízo com faltas.</p>
+        <div class="cta-wrap">
+          <a class="selo" href="https://pay.hotmart.com/E108890394R" data-evento="compra_kit">Quero organizar minha clínica</a>
+          <p class="cta-note">R$19 · 7 documentos editáveis</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="bege">
+  <div class="container">
+    <p class="label">Talvez você se reconheça aqui</p>
+    <h2>sem regra escrita, cada exceção vira desgaste.</h2>
+    <ul class="lista">
+      <li><span class="num">01</span><div><h3>Falta sem aviso, horário perdido</h3><p>Sem política de faltas combinada, você fica sem jeito de cobrar e o prejuízo fica com você.</p></div></li>
+      <li><span class="num">02</span><div><h3>Documento feito às pressas</h3><p>Pedem uma declaração ou um atestado e você monta do zero, na correria, sem ter certeza de que está no formato certo.</p></div></li>
+      <li><span class="num">03</span><div><h3>Combinados só de boca</h3><p>Valor, reajuste, cancelamento e sigilo ficam no "a gente conversou", até o dia em que alguém lembra diferente.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- O QUE TEM -->
+<section>
+  <div class="container">
+    <p class="label">O que vem no kit</p>
+    <h2>7 documentos editáveis</h2>
+    <p class="muted lead" style="margin-top:24px">Coloque seus dados, ajuste à sua forma de atender e use.</p>
+    <ul class="lista">
+      <li><span class="num">01</span><div><h3>Contrato terapêutico</h3><p>Valor, frequência, forma de pagamento, reajuste, sigilo e encerramento, combinados por escrito.</p></div></li>
+      <li><span class="num">02</span><div><h3>Termo de consentimento informado</h3><p>Para o paciente saber como funciona o atendimento antes de começar.</p></div></li>
+      <li><span class="num">03</span><div><h3>Política de faltas e cancelamento</h3><p>Regras claras de aviso prévio e cobrança, para a falta deixar de ser prejuízo seu.</p></div></li>
+      <li><span class="num">04</span><div><h3>Modelo de recibo</h3><p>Pronto para o paciente usar no reembolso ou na declaração de imposto.</p></div></li>
+      <li><span class="num">05</span><div><h3>Declaração de comparecimento</h3><p>Para quando o paciente precisa comprovar que esteve na sessão.</p></div></li>
+      <li><span class="num">06</span><div><h3>Modelo de atestado psicológico</h3><p>No formato da Resolução CFP nº 06/2019.</p></div></li>
+      <li><span class="num">07</span><div><h3>Pack de scripts de WhatsApp</h3><p>Mensagens prontas para agendamento, confirmação, faltas e cobrança.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="escuro" id="oferta">
+  <div class="container">
+    <p class="label">Investimento</p>
+    <h2>kit clínica organizada</h2>
+    <p class="preco" style="margin-top:6px">R$19<small>à vista</small></p>
+    <ul class="oferta-linhas">
+      <li><span class="k">Inclui</span><span>7 documentos editáveis · contrato · termo de consentimento · política de faltas · recibo · declaração · atestado · scripts de WhatsApp</span></li>
+      <li><span class="k">Garantia</span><span>7 dias. Se não for para você, devolvemos 100% do valor.</span></li>
+      <li><span class="k">Acesso</span><span>Na área de membros, após a confirmação do pagamento</span></li>
+    </ul>
+    <div class="cta-wrap">
+      <a class="selo" href="https://pay.hotmart.com/E108890394R" data-evento="compra_kit">Quero o Kit Clínica Organizada</a>
+      <p class="cta-note">Pagamento processado com segurança</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section>
+  <div class="container">
+    <p class="label">Quem preparou</p>
+    <div class="grid-2">
+      <div class="foto-placeholder">AB</div>
+      <div>
+        <h2 style="margin-bottom:24px">andreza barros</h2>
+        <p class="lead">Psicóloga clínica há mais de 10 anos, criadora do Método DAC e da mentoria Descomplicando a Clínica. Reuniu no kit os documentos que usa e recomenda às psicólogas e psicólogos que acompanha.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bege">
+  <div class="container">
+    <p class="label">Perguntas frequentes</p>
+    <h2>antes de decidir</h2>
+    <div style="margin-top:48px">
+      <details><summary><span class="num">01</span><span>Os documentos são editáveis?</span><span class="mais">+</span></summary><p>Sim. Você coloca seus dados e ajusta cada documento à sua forma de atender.</p></details>
+      <details><summary><span class="num">02</span><span>Serve para quem atende online?</span><span class="mais">+</span></summary><p>Sim. Os documentos funcionam para atendimento online, presencial ou híbrido.</p></details>
+      <details><summary><span class="num">03</span><span>Posso usar sem revisar?</span><span class="mais">+</span></summary><p>Os modelos são uma base. Revise cada documento conforme a sua prática e as orientações do seu Conselho Regional.</p></details>
+      <details><summary><span class="num">04</span><span>E se não for para mim?</span><span class="mais">+</span></summary><p>Garantia de 7 dias, com devolução integral.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="escuro">
+  <div class="container">
+    <h2>regras claras protegem você e o vínculo com o paciente.</h2>
+    <div class="cta-wrap">
+      <a class="selo" href="https://pay.hotmart.com/E108890394R" data-evento="compra_kit">Quero o kit, R$19</a>
+      <p class="cta-note"><a href="/" style="text-decoration:underline;text-underline-offset:3px">Quer aprender também a cobrar o valor justo? Conheça o Precificação Sem Culpa</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Descomplicando a Clínica © 2026</p>
+    <p><a href="https://legal.andrezabarros.com.br/">Política de privacidade</a> · <a href="https://legal.andrezabarros.com.br/termos/">Termos</a></p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a class="btn" href="https://pay.hotmart.com/E108890394R" data-evento="compra_kit">Quero o kit, R$19</a>
+</div>
+
+<script>
+  (function(){
+    const sticky=document.getElementById('sticky');
+    function onScroll(){
+      const y=window.scrollY||0, docH=document.documentElement.scrollHeight;
+      sticky.style.display=(y>600 && y<docH-900 && window.innerWidth<700)?'block':'none';
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll);
+    onScroll();
+  })();
+  document.querySelectorAll('[data-evento="compra_kit"]').forEach(a=>a.addEventListener('click',()=>{
+    if(typeof dataLayer!=='undefined')dataLayer.push({event:'begin_checkout',item_name:'Kit Clínica Organizada',value:19,currency:'BRL'});
+    if(typeof fbq!=='undefined')fbq('track','InitiateCheckout',{content_name:'Kit Clínica Organizada',value:19,currency:'BRL'});
+  }));
+</script>
+</body>
+</html>
