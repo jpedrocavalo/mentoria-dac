@@ -590,7 +590,7 @@ turma += f"""
         <a class="selo" href="https://pay.hotmart.com/J108890217M" data-evento="checkout_mentoria">Quero começar a mentoria</a>
         <p class="cta-note">Pagamento processado com segurança</p>
       </div>
-      <a class="link-pequeno" href="/individual/">Quer também sessões individuais comigo? Conheça a mentoria individual, só 4 vagas</a>
+      <a class="link-pequeno" href="/individual/">Quer também sessões individuais comigo? Conheça a mentoria individual, vagas limitadas</a>
     </div>
     {selo('Garantia · primeiro encontro', 'sem risco', 'garantia')}
   </div>
@@ -607,7 +607,7 @@ turma += f"""
     ('Em quanto tempo vejo resultado?', 'Depende do seu ponto de partida, especialidade e implementação. A estrutura da mentoria são 6 meses com metas definidas no início e acompanhadas nos encontros. Resultados como o da Susy (5 meses) existem, mas não são promessa, são consequência de implementação consistente.'),
     ('O marketing que vou aprender é compatível com o código de ética?', 'Totalmente. Toda a comunicação ensinada respeita as normas do CFP: sem promessa de resultado terapêutico, sem exposição de pacientes, sem sensacionalismo. Posicionamento ético não é limitação, é o que constrói autoridade duradoura nesse mercado.'),
     ('E se eu não puder pagar à vista?', 'É possível parcelar em até 12x no cartão, direto no checkout.'),
-    ('Qual a diferença entre a turma e a mentoria individual?', 'A turma tem os encontros ao vivo em grupo, a cada 2 semanas. A mentoria individual inclui tudo da turma e mais 6 sessões 1:1 de 1 hora comigo, uma por mês, nas semanas sem encontro, para olhar o seu caso de perto. São só 4 vagas. <a href="/individual/">Ver a mentoria individual</a>'),
+    ('Qual a diferença entre a turma e a mentoria individual?', 'A turma tem os encontros ao vivo em grupo, a cada 2 semanas. A mentoria individual inclui tudo da turma e mais 6 sessões 1:1 de 1 hora comigo, uma por mês, nas semanas sem encontro, para olhar o seu caso de perto. As vagas são limitadas. <a href="/individual/">Ver a mentoria individual</a>'),
     ('As aulas gravadas já estão prontas?', 'Ainda não. Elas estão sendo produzidas, com lançamento previsto para abril de 2027, e entram na sua área de membros sem custo a mais, dentro dos seus 18 meses de acesso. Enquanto isso, todos os encontros ao vivo ficam gravados para você rever.'),
 ])}
     </div>
@@ -635,11 +635,11 @@ turma += f"""
 # INDIVIDUAL
 # =====================================================================
 ind = head('Mentoria DAC Individual, Andreza Barros',
-           'Encontros ao vivo em grupo e 6 sessões individuais com a Andreza, para psicólogos(as) que querem estruturar a clínica e construir o caminho para R$10 a R$15 mil por mês, sem convênios. Só 4 vagas.',
-           'Turma ao vivo e sessões individuais com a Andreza. Só 4 vagas.')
+           'Encontros ao vivo em grupo e 6 sessões individuais com a Andreza, para psicólogos(as) que querem estruturar a clínica e construir o caminho para R$10 a R$15 mil por mês, sem convênios. Vagas limitadas.',
+           'Turma ao vivo e sessões individuais com a Andreza. Vagas limitadas.')
 ind = ind.replace('__PRELOAD__', '<link rel="preload" as="image" href="../img/andreza/andreza-14.jpg">')
 ind += f"""
-<a class="faixa" href="#aplicar"><strong>Sua clínica, olhada de perto.</strong> <span>Turma ao vivo + 6 sessões individuais · só 4 vagas <i aria-hidden="true">→</i></span></a>
+<a class="faixa" href="#aplicar"><strong>Sua clínica, olhada de perto.</strong> <span>Turma ao vivo + 6 sessões individuais · vagas limitadas <i aria-hidden="true">→</i></span></a>
 
 <!-- HERO -->
 <section class="hero">
@@ -647,7 +647,7 @@ ind += f"""
     <div class="texto">
       <div>
         <p class="label" style="color:rgba(235,226,210,.75)">Mentoria Descomplicando a Clínica · Individual</p>
-        <p class="label" style="color:var(--acento-claro);margin-top:8px">Só 4 vagas</p>
+        <p class="label" style="color:var(--acento-claro);margin-top:8px">Vagas limitadas</p>
       </div>
       <div data-revela>
         <h1><span class="pre">Turma ao vivo e sessões individuais, para quem quer a Andreza olhando a própria clínica</span><span class="gigante">de perto</span></h1>
@@ -759,7 +759,7 @@ ind += f"""
       <p class="preco-avista">ou em até 12x no cartão</p>
       <ul class="oferta-linhas">
         <li><span class="k">Inclui</span><span>6 sessões 1:1 de 1 hora · encontros ao vivo a cada 2 semanas · gravações · grupo de WhatsApp · 18 meses de acesso · aulas gravadas e infoprodutos inclusos</span></li>
-        <li><span class="k">Vagas</span><span>Só 4 por turma, para cada caso ter a atenção que precisa.</span></li>
+        <li><span class="k">Vagas</span><span>Limitadas por turma, para cada caso ter a atenção que precisa.</span></li>
         <li><span class="k">Início</span><span>2ª semana de janeiro de 2027</span></li>
         <li><span class="k">Garantia</span><span>Se depois da primeira sessão você sentir que não é o momento certo, é só me avisar, devolvo 100% do valor, sem burocracia.</span></li>
         <li><span class="k">Acesso</span><span>Liberado assim que a matrícula for confirmada</span></li>
@@ -770,7 +770,7 @@ ind += f"""
       </div>
       <a class="link-pequeno" href="/">Prefere só os encontros em grupo? Conheça a mentoria em grupo</a>
     </div>
-    {selo('Só 4 vagas · sessão individual', 'só 4', 'vagas')}
+    {selo('Vagas limitadas · sessão individual', 'vagas', 'limitadas')}
   </div>
 </section>
 
@@ -781,7 +781,7 @@ ind += f"""
     <div data-revela>
 {faq([
     ('Qual a diferença para a mentoria em grupo?', 'A mentoria em grupo tem os encontros ao vivo, a cada 2 semanas. Aqui você tem tudo isso e mais 6 sessões 1:1 de 1 hora comigo, uma por mês, nas semanas sem encontro. Na turma, trabalhamos o método. Nas sessões individuais, aplicamos ele ao seu caso. <a href="/">Ver a mentoria em grupo</a>'),
-    ('Por que só 4 vagas?', 'Porque cada sessão individual é uma hora da minha agenda dedicada só ao seu caso. Com 4 vagas, consigo acompanhar cada pessoa de perto, sem pressa.'),
+    ('Por que as vagas são limitadas?', 'Porque cada sessão individual é uma hora da minha agenda dedicada só ao seu caso. Com poucas vagas, consigo acompanhar cada pessoa de perto, sem pressa.'),
     ('Como as sessões individuais são agendadas?', 'Direto comigo, uma por mês, nas semanas em que não há encontro em grupo. Todas são online e ficam gravadas só para você.'),
     ('Sou recém-formado(a). A mentoria serve para mim?', 'A mentoria foi desenhada para psicólogos(as) com 2+ anos de formação e alguma prática clínica em andamento. Se você está começando agora, me chama no WhatsApp e conversamos com honestidade se este é o momento certo pra você.'),
     ('Em quanto tempo vejo resultado?', 'Depende do seu ponto de partida, especialidade e implementação. Definimos a meta na primeira sessão e acompanhamos os números todo mês. Resultados como o da Susy (5 meses) existem, mas não são promessa, são consequência de implementação consistente.'),
@@ -796,7 +796,7 @@ ind += f"""
 <section class="escuro fim">
   <div class="container grade">
     <div data-revela>
-      <h2>quatro vagas. <span class="apagado">uma delas pode ser a sua clínica.</span></h2>
+      <h2>poucas vagas. <span class="apagado">uma delas pode ser a sua clínica.</span></h2>
       <p class="lead muted" style="margin-top:24px">Seis meses de turma ao vivo e uma hora por mês só sobre o seu caso.</p>
       <div class="cta-wrap">
         <a class="selo" href="#aplicar">Quero a mentoria individual</a>
