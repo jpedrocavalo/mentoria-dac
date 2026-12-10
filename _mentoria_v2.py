@@ -662,7 +662,6 @@ ind += f"""
     <div class="foto-lado"><img src="../img/andreza/andreza-14.jpg" alt="Andreza Barros, psicóloga, de braços cruzados" fetchpriority="high"></div>
   </div>
 </section>
-{correr([('Seu preço', True), ('Sua agenda', False), ('Sua cidade', True), ('Sua especialidade', False), ('Seus números', True), ('Seus pacientes', False), ('Seu posicionamento', True), ('Seu ritmo', False)], 'escura')}
 
 <!-- COMPARAÇÃO -->
 <section class="compara">
@@ -727,6 +726,8 @@ ind += f"""
              ['Na sua sessão: a crença que trava o seu preço', 'Na sua sessão: os canais certos para a sua cidade', 'Na sua sessão: o seu preço e a sua meta'])}
   </div>
 </section>
+
+{correr([('Seu preço', True), ('Sua agenda', False), ('Sua cidade', True), ('Sua especialidade', False), ('Seus números', True), ('Seus pacientes', False), ('Seu posicionamento', True), ('Seu ritmo', False)], 'escura')}
 
 <!-- QUEM CONDUZ -->
 <section class="bege quem">
