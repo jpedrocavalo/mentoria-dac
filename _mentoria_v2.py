@@ -79,7 +79,7 @@ CSS = r"""
   .hero-split{position:relative;min-height:calc(100svh - 42px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
   .hero-split .texto{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:32px 0 48px 32px}
   .hero-split .foto-lado{position:relative;overflow:hidden}
-  .hero-split .foto-lado img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:grayscale(1) contrast(1.06)}
+  .hero-split .foto-lado img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:grayscale(1) contrast(1.06)}
   .hero-split .gigante{white-space:nowrap;position:relative;z-index:3;font-size:clamp(4.5rem,min(19.5vw,33vh),22rem);margin:.04em 0 .24em}
   .hero-split .lead{color:rgba(235,226,210,.72);max-width:40ch;margin-top:28px}
   .hero-split .cta-wrap{margin-top:32px}
