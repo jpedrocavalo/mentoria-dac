@@ -155,7 +155,7 @@ CSS = r"""
   .bege .lista p,.bege .lista .num{color:#5B5245}
 
   /* ---------- QUEM CONDUZ ---------- */
-  .quem .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:end}
+  .quem .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
   .quem .retrato{border-radius:6px;overflow:hidden;aspect-ratio:4/5}
   .quem .retrato img{width:100%;height:100%;object-fit:cover}
   .preto .quem-pb img,.escuro .quem-pb img{filter:grayscale(1) contrast(1.05)}
@@ -234,6 +234,23 @@ CSS = r"""
   .js .hero [data-revela]{transform:translateY(40px)}
   .js .hero [data-revela].visivel{transform:none}
 
+  /* desenhos à mão na seção "quem vai olhar" (individual) */
+  .rabisco{position:relative}
+  .rabisco .texto{position:relative}
+  .desenho{position:absolute;pointer-events:none;overflow:visible}
+  .desenho path{fill:none;stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.6,.1,.3,1)}
+  .visivel .desenho path{stroke-dashoffset:0}
+  .visivel .desenho.d2 path{transition-delay:.5s}.visivel .desenho.d3 path{transition-delay:.8s}.visivel .desenho.d4 path{transition-delay:1.1s}
+  .risco-wrap{position:relative;display:inline-block}
+  .desenho.sublinha{left:-2%;bottom:-.12em;width:104%;height:.3em}
+  .desenho.sublinha path{stroke-width:3.2}
+  .desenho.seta{right:-56px;top:-6px;width:120px;height:90px}
+  .retrato-wrap{position:relative}
+  .retrato-wrap .retrato{position:relative;z-index:1}
+  .desenho.asterisco{left:-30px;top:-30px;width:64px;height:64px;z-index:2}
+  .desenho.laco{right:-54px;bottom:-50px;width:230px;height:230px;z-index:0}
+  .desenho.laco path{stroke:var(--creme);stroke-width:2.6}
+  @media (prefers-reduced-motion:reduce){.desenho path{transition:none;stroke-dashoffset:0}}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .correr .linha,.selo-gira svg{animation:none}
@@ -265,6 +282,10 @@ CSS = r"""
     .funciona .grade,.quem .grade,.oferta .grade,.fim .grade{grid-template-columns:1fr;gap:40px}
     .funciona .retrato{position:relative;top:0;aspect-ratio:4/3}
     .quem .retrato{aspect-ratio:1/1}
+    .desenho.seta{display:none}
+    .desenho.asterisco{left:-12px;top:-22px;width:48px;height:48px}
+    .desenho.laco{right:-30px;bottom:-34px;width:160px;height:160px}
+    .rabisco{overflow:hidden}
     .fim .retrato{display:none}
     .selo-gira{width:min(78%,300px)}
     summary{grid-template-columns:40px 1fr auto;gap:12px}
@@ -749,14 +770,19 @@ ind += f"""
 {correr([('Seu preço', True), ('Sua agenda', False), ('Sua cidade', True), ('Sua especialidade', False), ('Seus números', True), ('Seus pacientes', False), ('Seu posicionamento', True), ('Seu ritmo', False)], 'escura')}
 
 <!-- QUEM CONDUZ -->
-<section class="bege quem">
+<section class="bege quem rabisco">
   <div class="container grade">
-    <div data-revela>
+    <div class="texto" data-revela>
+      <svg class="desenho seta d2" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M8 64 C 26 30, 58 14, 104 30 M88 16 C 96 22, 102 26, 106 31 C 100 36, 94 40, 88 46"/></svg>
       <p class="label">Quem vai olhar o seu caso</p>
-      <p class="nome">andreza<br>barros</p>
+      <p class="nome">andreza<br><span class="risco-wrap">barros<svg class="desenho sublinha" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 19 C 58 9, 132 6, 196 11 C 236 14, 270 20, 296 9"/></svg></span></p>
       <p class="lead muted">Psicóloga clínica há mais de 10 anos, especialista em construção de clínicas lucrativas para psicólogos(as). Depois de estruturar a própria clínica sem depender de convênios, criou o Método DAC. Nas sessões individuais, ela aplica o método ao seu caso, um mês de cada vez.</p>
     </div>
-    <div class="retrato" data-revela><img src="../img/andreza/andreza-03.jpg" alt="Retrato de Andreza Barros" loading="lazy" style="object-position:50% 20%"></div>
+    <div class="retrato-wrap" data-revela>
+      <svg class="desenho asterisco d3" viewBox="0 0 60 60" aria-hidden="true"><path pathLength="1" d="M31 5 C 30 20, 31 38, 29 55 M7 19 C 20 26, 38 34, 53 41 M9 43 C 22 34, 38 26, 52 17"/></svg>
+      <svg class="desenho laco d4" viewBox="0 0 200 200" aria-hidden="true"><path pathLength="1" d="M104 14 C 160 12, 192 60, 186 110 C 180 166, 118 194, 68 180 C 22 168, 6 108, 24 66 C 40 30, 86 12, 136 24"/></svg>
+      <div class="retrato"><img src="../img/andreza/andreza-03.jpg" alt="Retrato de Andreza Barros" loading="lazy" style="object-position:50% 20%"></div>
+    </div>
   </div>
 </section>
 
