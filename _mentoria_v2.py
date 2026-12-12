@@ -238,12 +238,12 @@ CSS = r"""
   .rabisco{position:relative}
   .rabisco .texto{position:relative}
   .desenho{position:absolute;pointer-events:none;overflow:visible}
-  .desenho path{fill:none;stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.6,.1,.3,1)}
+  .desenho path{vector-effect:non-scaling-stroke;fill:none;stroke:var(--tinta);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.6,.1,.3,1)}
   .visivel .desenho path{stroke-dashoffset:0}
   .visivel .desenho.d2 path{transition-delay:.5s}.visivel .desenho.d3 path{transition-delay:.8s}.visivel .desenho.d4 path{transition-delay:1.1s}
   .risco-wrap{position:relative;display:inline-block}
   .desenho.sublinha{left:-2%;bottom:-.12em;width:104%;height:.3em}
-  .desenho.sublinha path{stroke-width:3.2}
+  .desenho.sublinha path{stroke-width:3.4}
   .desenho.seta{right:-56px;top:-6px;width:120px;height:90px}
   .retrato-wrap{position:relative}
   .retrato-wrap .retrato{position:relative;z-index:1}
@@ -253,11 +253,19 @@ CSS = r"""
   /* desenhos da turma (fundo escuro, espelhado) */
   .preto .desenho path{stroke:var(--acento-claro)}
   .desenho.oval{left:-7%;top:-14%;width:116%;height:128%}
-  .desenho.oval path{stroke-width:2.2}
+  .desenho.oval path{stroke-width:2.6}
   .desenho.seta-esq{left:-78px;top:-58px;width:110px;height:82px}
   .desenho.brilho{right:-34px;top:-34px;width:70px;height:70px;z-index:2}
   .desenho.onda{left:-40px;bottom:-34px;width:220px;height:50px;z-index:2}
   .desenho.onda path{stroke:var(--creme);stroke-width:2.4}
+  .preto .desenho path,.escuro .desenho path{stroke:var(--acento-claro)}
+  .risco-wrap:has(> .oval){margin:0 .06em}.nome .risco-wrap{margin:0!important}
+  .desenho.sublinha.duplo{bottom:-.2em;height:.36em}
+  .desenho.risca{left:-3%;top:50%;width:106%;height:.42em;transform:translateY(-35%)}
+  .desenho.risca path{stroke-width:4}
+  .estrela-wrap{width:.62em;height:.62em;vertical-align:.35em;margin-left:.12em}
+  .desenho.estrela{inset:0;width:100%;height:100%}
+  .desenho.estrela path{stroke-width:3.2}
   @media (prefers-reduced-motion:reduce){.desenho path{transition:none;stroke-dashoffset:0}}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -321,7 +329,7 @@ JS = r"""
   })();
   // surgir ao rolar
   (function(){
-    var els=document.querySelectorAll('[data-revela]');
+    var els=document.querySelectorAll('[data-revela],.risco-wrap');
     if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('visivel')});return}
     var io=new IntersectionObserver(function(ents){ents.forEach(function(en){if(en.isIntersecting){en.target.classList.add('visivel');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(e){io.observe(e)});
@@ -458,6 +466,14 @@ DEPOIMENTOS = """
     </div>
     <p class="aviso">Resultados individuais variam conforme especialidade, dedicação e implementação. Nenhum resultado financeiro é garantido.</p>"""
 
+def _svg(cls, vb, d, d_extra=''):
+    return f'<svg class="desenho {cls}" viewBox="{vb}" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="{d}"/>{d_extra}</svg>'
+def sub(t):    return f'<span class="risco-wrap">{t}{_svg("sublinha","0 0 300 30","M4 19 C 58 9, 132 6, 196 11 C 236 14, 270 20, 296 9")}</span>'
+def duplo(t):  return f'<span class="risco-wrap">{t}{_svg("sublinha duplo","0 0 300 40","M4 14 C 70 6, 180 8, 296 10 M14 30 C 90 22, 200 24, 286 27")}</span>'
+def oval(t):   return f'<span class="risco-wrap">{t}{_svg("oval","0 0 300 120","M60 18 C 120 4, 230 6, 278 34 C 304 52, 290 92, 230 106 C 160 120, 60 116, 24 92 C -4 72, 14 34, 70 20 C 110 10, 160 8, 196 12")}</span>'
+def risca(t):  return f'<span class="risco-wrap">{t}{_svg("risca","0 0 300 40","M4 24 C 80 12, 180 20, 296 10 M12 30 C 100 20, 200 26, 290 18")}</span>'
+def estrela(cls=''): return f'<span class="risco-wrap estrela-wrap {cls}">{_svg("estrela","0 0 60 60","M31 5 C 30 20, 31 38, 29 55 M7 19 C 20 26, 38 34, 53 41 M9 43 C 22 34, 38 26, 52 17")}</span>'
+
 def selo(texto_anel, centro_b, centro_s):
     anel = (texto_anel + ' · ') * 2
     return f"""
@@ -538,7 +554,7 @@ turma += f"""
 <!-- COMPARAÇÃO -->
 <section class="preto compara">
   <div class="container">
-    <h2 data-revela>para quem cansou de depender da sorte <span class="apagado">e decidiu conduzir a própria clínica.</span></h2>
+    <h2 data-revela>para quem cansou de depender da {risca("sorte")} <span class="apagado">e decidiu conduzir a própria clínica.</span></h2>
     <div class="cards2">
       <div class="card card-a" data-revela>
         <p class="label">Clínica no improviso</p>
@@ -573,7 +589,7 @@ turma += f"""
 <section>
   <div class="container">
     <div class="cabeca" data-revela>
-      <h2>o método dac <span class="apagado">segue a ordem que funciona.</span></h2>
+      <h2>o método {sub("dac")} <span class="apagado">segue a ordem que funciona.</span></h2>
       <p class="muted" style="max-width:34ch">Estratégia aplicada em cima de crença errada não sustenta. Por isso a turma percorre as três etapas, nessa ordem.</p>
     </div>
     {modulos([('17', '50% 22%'), ('13', '45% 25%'), ('23', '50% 20%')],
@@ -587,7 +603,7 @@ turma += f"""
     <div class="retrato" data-revela><img src="img/andreza/andreza-27.jpg" alt="Andreza Barros trabalhando no notebook" loading="lazy" style="object-position:40% 30%"></div>
     <div>
       <p class="label" data-revela>Como funciona</p>
-      <h2 style="margin:20px 0 40px" data-revela>encontros ao vivo, com a andreza. <span class="apagado">e tudo gravado para você rever.</span></h2>
+      <h2 style="margin:20px 0 40px" data-revela>encontros {oval("ao vivo")}, com a andreza. <span class="apagado">e tudo gravado para você rever.</span></h2>
       <ul class="lista" data-revela>
 {lista([
     ('Encontros ao vivo a cada 2 semanas', 'Cerca de 13 encontros de até 2 horas ao longo de 6 meses, com a Andreza e a turma, para trabalhar cada etapa do Método DAC e tirar as dúvidas do seu caso.', True),
@@ -622,7 +638,7 @@ turma += f"""
 <section>
   <div class="container">
     <div class="cabeca" data-revela>
-      <h2>"teve meses que até dobrei a meta." <span class="apagado">quem já passou por aqui.</span></h2>
+      <h2>"teve meses que até {sub("dobrei")} a meta." <span class="apagado">quem já passou por aqui.</span></h2>
     </div>
     {DEPOIMENTOS.replace('__IMG__', 'img/')}
   </div>
@@ -634,7 +650,7 @@ turma += f"""
     <div data-revela>
       <p class="label">Investimento</p>
       <h2>mentoria dac em grupo, 6 meses</h2>
-      <p class="preco">R$2.997<small>à vista no Pix ou no cartão</small></p>
+      <p class="preco">{oval("R$2.997")}<small>à vista no Pix ou no cartão</small></p>
       <p class="preco-avista">ou em até 12x no cartão</p>
       <ul class="oferta-linhas">
         <li><span class="k">Inclui</span><span>Encontros ao vivo a cada 2 semanas · gravações · grupo de WhatsApp · 18 meses de acesso · aulas gravadas e infoprodutos inclusos</span></li>
@@ -674,7 +690,7 @@ turma += f"""
 <section class="preto fim">
   <div class="container grade">
     <div data-revela>
-      <h2>o teto de vidro não se rompe com mais esforço. <span class="apagado">se rompe com estrutura.</span></h2>
+      <h2>o teto de vidro não se rompe com mais esforço. <span class="apagado">se rompe com {sub("estrutura")}.</span></h2>
       <p class="lead muted" style="margin-top:24px">Você já tem a competência. Os próximos 6 meses podem ser a construção da clínica que sustenta ela.</p>
       <div class="cta-wrap">
         <a class="selo" href="#aplicar">Quero começar a mentoria</a>
@@ -721,7 +737,7 @@ ind += f"""
 <!-- COMPARAÇÃO -->
 <section class="compara">
   <div class="container">
-    <h2 data-revela>o método é o mesmo. <span class="apagado">a diferença é quem olha para o seu caso.</span></h2>
+    <h2 data-revela>o método é o mesmo. <span class="apagado">a diferença é quem olha para o {oval("seu caso.")}</span></h2>
     <div class="cards2">
       <div class="card card-c" data-revela style="border:1px solid var(--linha)">
         <p class="label">Na turma</p>
@@ -755,7 +771,7 @@ ind += f"""
     <div class="retrato" data-revela><img src="../img/andreza/andreza-12.jpg" alt="Andreza Barros consultando o tablet" loading="lazy" style="object-position:50% 25%;filter:grayscale(1) contrast(1.05)"></div>
     <div>
       <p class="label" data-revela>Como funciona</p>
-      <h2 style="margin:20px 0 40px" data-revela>a turma inteira, <span class="apagado">e a andreza só para você.</span></h2>
+      <h2 style="margin:20px 0 40px" data-revela>a turma inteira, <span class="apagado">e a andreza {duplo("só para você")}.</span></h2>
       <ul class="lista lista-escura" data-revela>
 {lista([
     ('6 sessões individuais 1:1 com a Andreza', 'Uma por mês, de 1 hora, nas semanas sem encontro em grupo. Estratégia construída para o SEU caso, sua especialidade e sua cidade. Cada sessão fica gravada e disponível só para você.', True),
@@ -774,7 +790,7 @@ ind += f"""
 <section>
   <div class="container">
     <div class="cabeca" data-revela>
-      <h2>as três etapas do dac, <span class="apagado">aplicadas à sua clínica.</span></h2>
+      <h2>as três etapas do dac,{estrela()} <span class="apagado">aplicadas à sua clínica.</span></h2>
       <p class="muted" style="max-width:34ch">Na turma você percorre cada etapa. Na sessão individual, a gente decide o que ela muda no seu caso.</p>
     </div>
     {modulos([('15', '45% 22%'), ('20', '55% 25%'), ('16', '45% 22%')],
@@ -817,7 +833,7 @@ ind += f"""
     <div data-revela>
       <p class="label">Investimento</p>
       <h2>mentoria dac individual, 6 meses</h2>
-      <p class="preco">R$4.997<small>à vista no Pix ou no cartão</small></p>
+      <p class="preco">{duplo("R$4.997")}<small>à vista no Pix ou no cartão</small></p>
       <p class="preco-avista">ou em até 12x no cartão</p>
       <ul class="oferta-linhas">
         <li><span class="k">Inclui</span><span>6 sessões 1:1 de 1 hora · encontros ao vivo a cada 2 semanas · gravações · grupo de WhatsApp · 18 meses de acesso · aulas gravadas e infoprodutos inclusos</span></li>
@@ -858,7 +874,7 @@ ind += f"""
 <section class="escuro fim">
   <div class="container grade">
     <div data-revela>
-      <h2>poucas vagas. <span class="apagado">uma delas pode ser a sua clínica.</span></h2>
+      <h2>{oval("poucas vagas.")} <span class="apagado">uma delas pode ser a sua clínica.</span></h2>
       <p class="lead muted" style="margin-top:24px">Seis meses de turma ao vivo e uma hora por mês só sobre o seu caso.</p>
       <div class="cta-wrap">
         <a class="selo" href="#aplicar">Quero a mentoria individual</a>
